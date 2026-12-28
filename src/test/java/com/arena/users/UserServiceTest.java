@@ -4,7 +4,6 @@ import com.arena.exceptions.EmailAlreadyExistsException;
 import com.arena.exceptions.UserNotFoundException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.condition.DisabledIf;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -44,11 +43,11 @@ public class UserServiceTest {
     @DisplayName("Nao é possível criar um Usuário com um email que ja esta em uso")
     void shouldNotCreateUserIfEmailIsAlreadyInUse(){
         // Arrange
-        UserModel user = new UserModel("v1ctorvm","v1ctor@gmail.com","strongpass");
+        User user = new User("v1ctorvm","v1ctor@gmail.com","strongpass");
 
         when(repository.findByEmail(user.getEmail())).thenReturn(Optional.of(user));
 
-        UserModel userWithRepeatedMail = new UserModel("Lucy","v1ctor@gmail.com","123456");
+        User userWithRepeatedMail = new User("Lucy","v1ctor@gmail.com","123456");
 
         // Act & Assert
         assertThrows(EmailAlreadyExistsException.class, () -> service.createUser(userWithRepeatedMail));
@@ -58,7 +57,7 @@ public class UserServiceTest {
     @DisplayName("Deve criar o usuário corretamente")
     void shouldCreateUser(){
         // Arrange
-        UserModel user = new UserModel("John Doe", "jdoe@mail.com","strongpass");
+        User user = new User("John Doe", "jdoe@mail.com","strongpass");
 
         when(repository.findByEmail(user.getEmail()))
                 .thenReturn(Optional.empty());
@@ -68,7 +67,7 @@ public class UserServiceTest {
 
 
         // Act
-        UserModel result = service.createUser(user);
+        User result = service.createUser(user);
 
         // Assert
         assertEquals(user,result);
@@ -78,7 +77,7 @@ public class UserServiceTest {
     @DisplayName("Deve codificar a senha antes de salvar o usuário")
     void shouldEncodePasswordBeforeSaving() {
         // Arrange
-        UserModel user = new UserModel("Victor","victor@mail.com","123456");
+        User user = new User("Victor","victor@mail.com","123456");
 
         when(encoder.encode(user.getPassword())).thenReturn("xxxx");
 
@@ -98,7 +97,7 @@ public class UserServiceTest {
         // Arrange
         encoder = new BCryptPasswordEncoder();
 
-        UserModel user  = new UserModel("John Doe", "Jhon@gmail.com","password");
+        User user  = new User("John Doe", "Jhon@gmail.com","password");
 
         // Act
         String hashedPassword = encoder.encode(user.getPassword());
@@ -115,7 +114,7 @@ public class UserServiceTest {
         PasswordEncoder realEncoder = new BCryptPasswordEncoder();
         service = new UserService(repository, realEncoder, mapper);
 
-        UserModel user = new UserModel("John","Jhon@mail.com","Arena123");
+        User user = new User("John","Jhon@mail.com","Arena123");
 
         when(repository.save(user)).thenReturn(user);
 
@@ -130,9 +129,9 @@ public class UserServiceTest {
     @DisplayName("Deve retornar todos os usuarios cadastrados")
     void shouldReturnAllUsers(){
         // Arrange
-        List<UserModel> users = new ArrayList<>(List.of(
-                new UserModel("John","Jhon@mail.com","Arena123"),
-                new UserModel("Jane","Jane@mail.com","Arena123")
+        List<User> users = new ArrayList<>(List.of(
+                new User("John","Jhon@mail.com","Arena123"),
+                new User("Jane","Jane@mail.com","Arena123")
         ));
 
 
@@ -153,7 +152,7 @@ public class UserServiceTest {
     @DisplayName("Deve retornar apenas o usuário com o ID buscado")
     void shouldReturnUserById(){
         // Arrange
-        UserModel user = new UserModel(1L,"John","Jhon@mail.com","Arena123");
+        User user = new User(1L,"John","Jhon@mail.com","Arena123");
 
         when(repository.findById(1L)).thenReturn(Optional.of(user));
 
@@ -181,7 +180,7 @@ public class UserServiceTest {
     @DisplayName("Deve atualizar os dados de um usuario existente")
     void shouldUpdateExistingUser(){
         // Arrange
-        UserModel user = new UserModel(1L,"John","jhon@mail.com","password");
+        User user = new User(1L,"John","jhon@mail.com","password");
 
         when(repository.findById(1L)).thenReturn(Optional.of(user));
 
@@ -207,7 +206,32 @@ public class UserServiceTest {
 
         // Act & Assert
         assertThrows(UserNotFoundException.class, () -> service.updateUser(99L,userUpdateRequest));
-        verify(repository, never()).save(any(UserModel.class));
+        verify(repository, never()).save(any(User.class));
+    }
+
+    @Test
+    @DisplayName("Deve excluir um usuário existente")
+    void shouldDeleteUserWhenUserExists(){
+        // Arrange
+        User user = new User(1L,"John","jhon@mail.com","password");
+        when(repository.findById(1L)).thenReturn(Optional.of(user));
+
+        // Act
+        service.deleteUser(1L);
+
+        // Assert
+        verify(repository).delete(user);
+    }
+
+    @Test
+    @DisplayName("Deve lançar uma exceção ao excluir um usuário inexistente")
+    void shouldThrowExceptionWhenUserDoesNotExist(){
+        // Arrange
+        when(repository.findById(99L)).thenReturn(Optional.empty());
+
+        // Act & Assert
+        assertThrows(UserNotFoundException.class, () -> service.deleteUser(99L));
+        verify(repository,never()).delete(any(User.class));
     }
 
 

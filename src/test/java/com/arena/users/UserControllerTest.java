@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -40,7 +40,7 @@ public class UserControllerTest {
     @DisplayName("Deve retornar 409 quando o email já estiver cadastrado")
     void shouldReturnConflictWhenEmailAlreadyExists() throws Exception {
         // Arrange
-        when(service.createUser(any(UserModel.class)))
+        when(service.createUser(any(User.class)))
                 .thenThrow(new EmailAlreadyExistsException("Email already in use"));
 
         // Act
@@ -150,6 +150,33 @@ public class UserControllerTest {
         """)
         ).andExpect(status().isNotFound());
 
+    }
+
+
+    @Test
+    @DisplayName("Deve retornar 204 ao excluir um usuário existente")
+    void shouldReturnNoContentWhenUserIsDeleted() throws Exception {
+
+        // Act & Assert
+        mockMvc.perform(delete("/api/users/99"))
+                .andExpect(status().isNoContent());
+
+        verify(service).deleteUser(99L);
+
+    }
+
+    @Test
+    @DisplayName("Deve retornar 404 not found ao excluir usuario inecistente")
+    void shouldReturnNotFoundWhenDeletingNonExistentUser() throws Exception {
+        // Arrange
+        doThrow(new UserNotFoundException("User with id 99 not found"))
+                .when(service).deleteUser(99L);
+        // Act
+        mockMvc.perform(delete("/api/users/99"))
+                .andExpect(status().isNotFound());
+
+        // Assert
+        verify(service).deleteUser(99L);
     }
 
 

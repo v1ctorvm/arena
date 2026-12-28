@@ -28,9 +28,9 @@ public class UserService {
     }
 
 
-    public UserModel createUser(UserModel user){
+    public User createUser(User user){
 
-        Optional<UserModel> userModelOptional = repository.findByEmail(user.getEmail());
+        Optional<User> userModelOptional = repository.findByEmail(user.getEmail());
 
         if (userModelOptional.isPresent()){
             throw new EmailAlreadyExistsException("Email already in use");
@@ -42,7 +42,7 @@ public class UserService {
 
     public List<UserResponseDTO> findAllUsers(){
 
-        List<UserModel> users = repository.findAll();
+        List<User> users = repository.findAll();
 
         return users.stream()
                 .map(mapper::map)
@@ -50,14 +50,11 @@ public class UserService {
     }
 
     public UserResponseDTO findUserById(Long id){
-        Optional<UserModel> model = repository.findById(id);
-
-        return model.map(mapper::map).orElseThrow(() -> new UserNotFoundException("User with id " + id + " not found"));
+        return mapper.map(findUserByIdOrThrow(id));
     }
 
     public UserResponseDTO updateUser(Long id, UserUpdateRequestDTO updateRequestDTO){
-        UserModel model = repository.findById(id)
-                .orElseThrow(() -> new UserNotFoundException("User with id " + id + " not found"));
+        User model = findUserByIdOrThrow(id);
 
         model.setEmail(updateRequestDTO.email());
         model.setName(updateRequestDTO.name());
@@ -67,6 +64,15 @@ public class UserService {
         return mapper.map(model);
     }
 
+    public void deleteUser(Long id) {
+        User model = findUserByIdOrThrow(id);
 
+        repository.delete(model);
+    }
+
+    private User findUserByIdOrThrow(Long id){
+        return repository.findById(id).orElseThrow(() -> new
+                UserNotFoundException("User with id " + id + " not found"));
+    }
 
 }

@@ -20,10 +20,10 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponseDTO> postUser(@RequestBody @Valid UserRequestDTO userRequestDTO){
-        UserModel userModel = mapper.map(userRequestDTO);
+    public ResponseEntity<UserResponseDTO> createUser(@RequestBody @Valid UserRequestDTO userRequestDTO){
+        User user = mapper.map(userRequestDTO);
 
-        UserResponseDTO userResponseDTO = mapper.map(service.createUser(userModel));
+        UserResponseDTO userResponseDTO = mapper.map(service.createUser(user));
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(userResponseDTO);
@@ -42,10 +42,17 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponseDTO> putUser(@PathVariable Long id, @RequestBody @Valid UserUpdateRequestDTO userUpdateRequestDTO){
+    public ResponseEntity<UserResponseDTO> updateUser(@PathVariable Long id, @RequestBody @Valid UserUpdateRequestDTO userUpdateRequestDTO){
         UserResponseDTO userResponseDTO = service.updateUser(id,userUpdateRequestDTO);
 
         return ResponseEntity.ok(userResponseDTO);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
+        service.deleteUser(id);
+
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
 }
