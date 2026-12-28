@@ -5,8 +5,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class UserMapper {
 
-    public UserModel map(UserRequestDTO userRequestDTO){
-        UserModel model = new UserModel();
+    public User map(UserRequestDTO userRequestDTO){
+        User model = new User();
 
         model.setName(userRequestDTO.name());
         model.setEmail(userRequestDTO.email());
@@ -15,7 +15,7 @@ public class UserMapper {
         return model;
     }
 
-    public UserResponseDTO map(UserModel userModel){
+    public UserResponseDTO map(User userModel){
         return new UserResponseDTO(userModel.getId(), userModel.getName(), userModel.getEmail());
     }
 }
