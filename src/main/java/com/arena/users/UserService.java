@@ -2,6 +2,8 @@ package com.arena.users;
 
 import com.arena.exceptions.EmailAlreadyExistsException;
 import com.arena.exceptions.UserNotFoundException;
+import com.arena.users.dto.UserResponseDTO;
+import com.arena.users.dto.UserUpdateRequestDTO;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

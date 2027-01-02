@@ -1,5 +1,7 @@
 package com.arena.users;
 
+import com.arena.users.dto.UserCreateRequestDTO;
+import com.arena.users.dto.UserResponseDTO;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -30,7 +32,7 @@ public class UserMapperTest {
     void shouldConvertUserRequestDTOToUserModel() {
         // Arrange
         UserMapper mapper = new UserMapper();
-        UserRequestDTO requestDTO = new UserRequestDTO("Jhon Doe", "jhon@mail.com", "password");
+        UserCreateRequestDTO requestDTO = new UserCreateRequestDTO("Jhon Doe", "jhon@mail.com", "password");
 
         // Act
         User result = mapper.map(requestDTO);

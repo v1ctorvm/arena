@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class TournamentModel {
+public class Tournament {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,7 +26,7 @@ public class TournamentModel {
 
     private String status;
 
-    public TournamentModel(String name, String game, String status) {
+    public Tournament(String name, String game, String status) {
         this.name = name;
         this.game = game;
         this.status = status;

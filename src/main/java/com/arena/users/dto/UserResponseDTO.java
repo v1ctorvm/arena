@@ -1,4 +1,4 @@
-package com.arena.users;
+package com.arena.users.dto;
 
 public record UserResponseDTO(
         Long id,

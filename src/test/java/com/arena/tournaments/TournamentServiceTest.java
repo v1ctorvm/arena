@@ -28,7 +28,7 @@ class TournamentServiceTest {
     @DisplayName("Não é possível criar um Torneio com nome vazio")
     void shouldNotCreateTournamentWithoutName(){
         // Arrange
-        TournamentModel tournamentWithoutName = new TournamentModel("","Valorant","OPEN");
+        Tournament tournamentWithoutName = new Tournament("","Valorant","OPEN");
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class,() -> service.createTournament(tournamentWithoutName));
@@ -38,7 +38,7 @@ class TournamentServiceTest {
     @DisplayName("Não é possível criar um Torneio com nome nulo")
     void shouldNotCreateTournamentWithNullName(){
         // Arrange
-        TournamentModel tournamentWithNameNull = new TournamentModel(null,"Counter Strike 2","OPEN");
+        Tournament tournamentWithNameNull = new Tournament(null,"Counter Strike 2","OPEN");
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class,() -> service.createTournament(tournamentWithNameNull));
@@ -48,7 +48,7 @@ class TournamentServiceTest {
     @DisplayName("Nao é possível atualizar nome de um torneio para um nome nulo")
     void shouldNotUpdateTournamentNameWithNullName(){
         // Arrange
-        TournamentModel tournamentWithNullName = new TournamentModel(null,"Counter Strike 2","OPEN");
+        Tournament tournamentWithNullName = new Tournament(null,"Counter Strike 2","OPEN");
 
         // Act & Assert
         assertThrows(IllegalArgumentException.class, () -> service.updateTournament(1L,tournamentWithNullName));
@@ -58,12 +58,12 @@ class TournamentServiceTest {
     @DisplayName("Deve atualizar o nome do torneio com sucesso")
     void shouldUpdateTournamentNameSuccessfully() {
         // Arrange
-        TournamentModel tournament = new TournamentModel(1L,"CS2","Counter Strike 2","OPEN");
+        Tournament tournament = new Tournament(1L,"CS2","Counter Strike 2","OPEN");
 
         when(repository.findById(1L))
                 .thenReturn(Optional.of(tournament));
 
-        TournamentModel tournamentUpdate = new TournamentModel("Arena Mensal Championship","Counter Strike 2","OPEN");
+        Tournament tournamentUpdate = new Tournament("Arena Mensal Championship","Counter Strike 2","OPEN");
 
         // Act
         service.updateTournament(1L,tournamentUpdate);
@@ -76,15 +76,15 @@ class TournamentServiceTest {
     @DisplayName("Deve retornar todos os torneios")
     void shouldReturnAllTournaments(){
         // Arrange
-        List<TournamentModel> tournaments = new ArrayList<>(List.of(
-                new TournamentModel("Valorant Champions","Valorant","OPEN"),
-                new TournamentModel("Major","Counter Strike 2","OPEN")
+        List<Tournament> tournaments = new ArrayList<>(List.of(
+                new Tournament("Valorant Champions","Valorant","OPEN"),
+                new Tournament("Major","Counter Strike 2","OPEN")
         ));
 
         when(repository.findAll()).thenReturn(tournaments);
 
         // Act
-        List<TournamentModel> result = service.getTournaments();
+        List<Tournament> result = service.getTournaments();
 
         // assert
         assertEquals(tournaments,result);
@@ -97,7 +97,7 @@ class TournamentServiceTest {
         when(repository.findAll()).thenReturn(List.of());
 
         // Act
-        List<TournamentModel> result = service.getTournaments();
+        List<Tournament> result = service.getTournaments();
 
         // Assert
         assertTrue(result.isEmpty());
