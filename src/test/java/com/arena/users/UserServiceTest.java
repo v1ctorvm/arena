@@ -2,6 +2,8 @@ package com.arena.users;
 
 import com.arena.exceptions.EmailAlreadyExistsException;
 import com.arena.exceptions.UserNotFoundException;
+import com.arena.users.dto.UserResponseDTO;
+import com.arena.users.dto.UserUpdateRequestDTO;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

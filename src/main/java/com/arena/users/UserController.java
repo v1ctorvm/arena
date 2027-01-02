@@ -1,5 +1,8 @@
 package com.arena.users;
 
+import com.arena.users.dto.UserCreateRequestDTO;
+import com.arena.users.dto.UserResponseDTO;
+import com.arena.users.dto.UserUpdateRequestDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +23,8 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponseDTO> createUser(@RequestBody @Valid UserRequestDTO userRequestDTO){
-        User user = mapper.map(userRequestDTO);
+    public ResponseEntity<UserResponseDTO> createUser(@RequestBody @Valid UserCreateRequestDTO userCreateRequestDTO){
+        User user = mapper.map(userCreateRequestDTO);
 
         UserResponseDTO userResponseDTO = mapper.map(service.createUser(user));
 

@@ -1,16 +1,18 @@
 package com.arena.users;
 
+import com.arena.users.dto.UserCreateRequestDTO;
+import com.arena.users.dto.UserResponseDTO;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserMapper {
 
-    public User map(UserRequestDTO userRequestDTO){
+    public User map(UserCreateRequestDTO userCreateRequestDTO){
         User model = new User();
 
-        model.setName(userRequestDTO.name());
-        model.setEmail(userRequestDTO.email());
-        model.setPassword(userRequestDTO.password());
+        model.setName(userCreateRequestDTO.name());
+        model.setEmail(userCreateRequestDTO.email());
+        model.setPassword(userCreateRequestDTO.password());
 
         return model;
     }

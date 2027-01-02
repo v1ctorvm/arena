@@ -15,15 +15,15 @@ public class TournamentService {
         this.repository = repository;
     }
 
-    public List<TournamentModel> getTournaments() {
+    public List<Tournament> getTournaments() {
         return List.copyOf(repository.findAll());
     }
 
-    public Optional<TournamentModel> getTournament(Long id){
+    public Optional<Tournament> getTournament(Long id){
         return repository.findById(id);
     }
 
-    public TournamentModel createTournament(TournamentModel tournament) {
+    public Tournament createTournament(Tournament tournament) {
 
         validateTournamentName(tournament.getName());
 
@@ -31,11 +31,11 @@ public class TournamentService {
     }
 
     @Transactional
-    public Optional<TournamentModel> updateTournament(Long id, TournamentModel tournamentModel){
+    public Optional<Tournament> updateTournament(Long id, Tournament tournamentModel){
 
         validateTournamentName(tournamentModel.getName());
 
-        Optional<TournamentModel> tournament = repository.findById(id);
+        Optional<Tournament> tournament = repository.findById(id);
 
         tournament.ifPresent(existing -> {
             existing.setName(tournamentModel.getName());
@@ -46,8 +46,8 @@ public class TournamentService {
         return tournament;
     }
 
-    public Optional<TournamentModel> deleteTournament(Long id){
-        Optional<TournamentModel> tournament = getTournament(id);
+    public Optional<Tournament> deleteTournament(Long id){
+        Optional<Tournament> tournament = getTournament(id);
 
         tournament.ifPresent(t ->
                 repository.deleteById(id));

@@ -18,36 +18,36 @@ public class TournamentController {
     }
 
     @GetMapping("")
-    public ResponseEntity<List<TournamentModel>> getTournaments(){
+    public ResponseEntity<List<Tournament>> getTournaments(){
         return ResponseEntity.ok(service.getTournaments());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<?> getTournament(@PathVariable Long id) {
-        Optional<TournamentModel> tournament = service.getTournament(id);
+        Optional<Tournament> tournament = service.getTournament(id);
 
         return ResponseEntity.of(tournament);
     }
 
     @PostMapping("")
-    public ResponseEntity<?> postTournament(@RequestBody @Valid TournamentModel tournament) {
+    public ResponseEntity<?> postTournament(@RequestBody @Valid Tournament tournament) {
 
-        TournamentModel model = service.createTournament(tournament);
+        Tournament model = service.createTournament(tournament);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(model);
 
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateTournament(@PathVariable Long id, @RequestBody @Valid TournamentModel actualizedTournament) {
-        Optional<TournamentModel> tournament = service.updateTournament(id,actualizedTournament);
+    public ResponseEntity<?> updateTournament(@PathVariable Long id, @RequestBody @Valid Tournament actualizedTournament) {
+        Optional<Tournament> tournament = service.updateTournament(id,actualizedTournament);
 
         return ResponseEntity.of(tournament);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteTournament(@PathVariable Long id){
-        Optional<TournamentModel> tournament = service.deleteTournament(id);
+        Optional<Tournament> tournament = service.deleteTournament(id);
 
         if (tournament.isPresent()) {
             return ResponseEntity.noContent().build();
