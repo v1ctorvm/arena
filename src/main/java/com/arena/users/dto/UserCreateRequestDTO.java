@@ -1,4 +1,4 @@
-package com.arena.users;
+package com.arena.users.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
